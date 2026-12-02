@@ -114,6 +114,15 @@ def init_schema(conn: sqlite3.Connection | None = None) -> None:
           qty INTEGER NOT NULL,
           created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS firing_goods_edges (
+          id INTEGER PRIMARY KEY,
+          firing_id INTEGER NOT NULL REFERENCES firings(id),
+          inspect_lot_id INTEGER NOT NULL REFERENCES inspect_lots(id),
+          put_id INTEGER NOT NULL UNIQUE REFERENCES warehouse_puts(id),
+          bay_code TEXT NOT NULL,
+          qty INTEGER NOT NULL,
+          created_at TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS lock_holders (
           lock_key TEXT PRIMARY KEY,
           holder TEXT NOT NULL,

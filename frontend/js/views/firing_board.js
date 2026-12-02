@@ -46,7 +46,7 @@ export function createFiringBoard() {
     </div>
     <div class="panel">
       <table>
-        <thead><tr><th>ID</th><th>窑次号</th><th>窑/车</th><th>状态</th><th>封存</th><th>峰温目标</th><th>操作</th></tr></thead>
+        <thead><tr><th>ID</th><th>窑次号</th><th>窑/车</th><th>状态</th><th>封存</th><th>峰温目标</th><th>成品边</th><th>操作</th></tr></thead>
         <tbody>
           <tr v-for="it in items" :key="it.id">
             <td>{{ it.id }}</td><td>{{ it.run_no }}</td>
@@ -54,6 +54,7 @@ export function createFiringBoard() {
             <td>{{ it.state }}</td>
             <td :class="it.sealed ? 'tag-ok' : 'tag-bad'">{{ it.sealed ? '已封' : '未封' }}</td>
             <td>{{ it.target_peak_c }}</td>
+            <td>{{ it.goods_qty }}</td>
             <td>
               <button class="ghost" @click="start(it.id)">起烧</button>
               <button class="ghost" @click="finish(it.id)">结束</button>

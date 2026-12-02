@@ -8,6 +8,7 @@ import { createStubsBridge } from "./views/stubs_bridge.js";
 import { createAuditLog } from "./views/audit_log.js";
 import { createHandbook } from "./views/handbook.js";
 import { createLoadingDesk } from "./views/loading_desk.js";
+import { createLocksDesk } from "./views/locks_desk.js";
 import { api, setToken, getToken } from "./api.js";
 
 const { createApp, ref, computed, onMounted } = Vue;
@@ -22,6 +23,7 @@ const tabs = [
   { id: "stubs", label: "空桩桥" },
   { id: "loading", label: "装窑明细" },
   { id: "handbook", label: "窑场手册" },
+  { id: "locks", label: "争用锁" },
   { id: "audit", label: "操作审计" },
 ];
 
@@ -69,6 +71,7 @@ createApp({
         case "stubs": return createStubsBridge();
         case "loading": return createLoadingDesk();
         case "handbook": return createHandbook();
+        case "locks": return createLocksDesk();
         case "audit": return createAuditLog();
         default: return createFiringBoard();
       }

@@ -28,11 +28,16 @@ def list_firings(_user=Depends(auth.current_user)):
         items = db.rows(
             conn,
             """
-            SELECT f.*, k.code AS kiln_code, c.code AS cart_code, g.batch_no AS glaze_batch_no
+            SELECT f.*, k.code AS kiln_code, c.code AS cart_code, g.batch_no AS glaze_batch_no,
+              COALESCE(ge.goods_qty, 0) AS goods_qty
             FROM firings f
             JOIN kilns k ON k.id=f.kiln_id
             JOIN carts c ON c.id=f.cart_id
             LEFT JOIN glaze_batches g ON g.id=f.glaze_batch_id
+            LEFT JOIN (
+              SELECT firing_id, SUM(qty) AS goods_qty
+              FROM firing_goods_edges GROUP BY firing_id
+            ) ge ON ge.firing_id=f.id
             ORDER BY f.id DESC
             """,
         )
